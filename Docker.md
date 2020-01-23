@@ -53,7 +53,7 @@ RUN apk add --update redis
 CMD ['redis-server']
 ```
 
-####Creating Containers from Your Own Projects  
+#### Creating Containers from Your Own Projects  
 ![customimage](https://github.com/oslabs-beta/danger-noodle/blob/wiki/custompage.png)
 ![copysyntax](https://github.com/oslabs-beta/danger-noodle/blob/wiki/copysyntax.png)
 _**First ./ is for the current directory PATH, the second ./ is the container PATH**_
@@ -217,3 +217,5 @@ access_key_id: $AWS_ACCESS_KEY
 secret_access_key: $AWS_SECRET_KEY
 
 ## Deploying Multiple Containers
+This is the app structure of the app to be created:
+![complexappStructure](https://github.com/oslabs-beta/danger-noodle/blob/wiki/complexappstructure.png)
