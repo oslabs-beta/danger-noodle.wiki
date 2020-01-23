@@ -22,16 +22,16 @@
  the container that you can run commands on.  
 
 ### Creating A Docker File:
-![How to Create A Docker File](./creatingADockerFile.png)
+![How to Create A Docker File](https://github.com/oslabs-beta/danger-noodle/blob/wiki/creatingADockerFile.png)
 #### Creating An Image:
-![creating an image](imagecreating.png)
+![creating an image](https://github.com/oslabs-beta/danger-noodle/blob/wiki/imagecreating.png)
 #### Creating an Image Anology:
-![dockerasOS](dockerasOS.png)
+![dockerasOS](https://github.com/oslabs-beta/danger-noodle/blob/wiki/dockerasOS.png)
 #### Rubilds Caching
 - Docker caches the build a cash from the latest build, as long as you do not change the order of the docker commands
  in your docker file, it would run the build from its cache and that makes docker very performant.
 #### Naming Convention of Builds
-![namingconvention](namingconvention.png)
+![namingconvention](https://github.com/oslabs-beta/danger-noodle/blob/wiki/namingconvention.png)
 - community images do not follow this convention.  
 ##### Image Tagging
 ``docker build -t armangurkan/redis:latest . //-t for tag and "." for path``
@@ -71,7 +71,7 @@ _**First ./ is for the current directory PATH, the second ./ is the container PA
 4. ``Docker build -t armangurkan/simpleweb .`` latest is appended if not entered. rebuild
 5. ``Docker run armangurkan/simpleweb``
 6. Port mapping is made within the run command
-    ![routemapping](routemapping.png)
+    ![routemapping](https://github.com/oslabs-beta/danger-noodle/blob/wiki/routemapping.png)
     ``docker run -p 8080:8080 armangurkan/simpleweb //two ports do not have to be identical``
 
 ### Running Multiple Docker Containers  
@@ -82,14 +82,14 @@ _**First ./ is for the current directory PATH, the second ./ is the container PA
 #### Docker docker-compose.yml Configuration:
 - Server names, ports, images, if no images build paths, and restart policies etc. can be defined.
 ##### Restart Policies:
-![composeymlrestartoptions](composeymlrestartoptions.png)
+![composeymlrestartoptions](https://github.com/oslabs-beta/danger-noodle/blob/wiki/composeymlrestartoptions.png)
 ##### Container Status Check:
 - `docker-compose ps` same thing as `docker ps`
     - major difference is `docker-compose ps` has to be ran on the same directory as the docker-compose.yml file
     , `docker ps` does not.
 ### Deploying to Production
 It actually requires a workflow as a best practice:
-![dockerworkflow](dockerworkflow.png)
+![dockerworkflow](https://github.com/oslabs-beta/danger-noodle/blob/wiki/dockerworkflow.png)
 #### Setting Up Dockerfiles:
 - We should have two Dockerfiles, one for development and one for production.
     - Dockerfile.dev  
@@ -114,8 +114,8 @@ It actually requires a workflow as a best practice:
  directories in the container to the directories in the local machine.  `-v` flag stands for Docker Volumes. 
   - Docker volumes are kind of file system entities that mirror local files.
   - The docker cli command and docker-compose file config does the same job for hot restart:
-  ![dockervolume](dockervolumecommand.png)
-  ![dockercomposeVol](dockercompose.png)
+  ![dockervolume](https://github.com/oslabs-beta/danger-noodle/blob/wiki/dockervolumecommand.png)
+  ![dockercomposeVol](https://github.com/oslabs-beta/danger-noodle/blob/wiki/dockercompose.png)
   
 #### Running Tests On Docker Container
 - tests can be run via the command declared in the package.json if it is a react project for example.
@@ -127,10 +127,10 @@ It actually requires a workflow as a best practice:
 - The production environment does not include our Dev Server.
 - The production environment requires another production server (ex: nginx);
 - We will have to create another Dockerfile for our build we take for the production environment.
-    ![productionDockerfileFlow](productionDockerfile.png)
+    ![productionDockerfileFlow](https://github.com/oslabs-beta/danger-noodle/blob/wiki/productionDockerfile.png)
     
 - The containerization of the production version is going to have 2 phases,
-    ![breakdownFlowDeployment](detailedDeployFlow.png)
+    ![breakdownFlowDeployment](https://github.com/oslabs-beta/danger-noodle/blob/wiki/detailedDeployFlow.png)
     - The build phase:
         - This is where all the dependencies are downloaded and bundled by npm run build command.
     - The run phase:
@@ -161,7 +161,7 @@ It actually requires a workflow as a best practice:
 ## Deployment
 ### Continuous Integration with Travis
 - Travis workflow:
-    ![travisworkflow](travisworkflow.png)
+    ![travisworkflow](https://github.com/oslabs-beta/danger-noodle/blob/wiki/travisworkflow.png)
     
     - The reason we use docker file to use Dockerfile.dev is the fact that Travis is going to run the test suit and
      test suit is going to be testing the un-built and bundled version of the code, the reason for that is after
@@ -200,7 +200,7 @@ It actually requires a workflow as a best practice:
 - Host as AWS
     - Has a load balancer built in.
     - If the traffic increases, the elastic beanstalk will replicate our traffic.
-    ![ElasticBeanStalkStructure](AWSenv.png)
+    ![ElasticBeanStalkStructure](https://github.com/oslabs-beta/danger-noodle/blob/wiki/AWSenv.png)
 - The easiest way to start is Elastic Beanstalk for single containers.
     - Base configuration is going to Docker.
 - User should be created for each program to define credentials.  Travis is going to be the user.
