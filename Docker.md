@@ -54,8 +54,8 @@ CMD ['redis-server']
 ```
 
 ####Creating Containers from Your Own Projects  
-![customimage](custompage.png)
-![copysyntax](copysyntax.png)
+![customimage](https://github.com/oslabs-beta/danger-noodle/blob/wiki/custompage.png)
+![copysyntax](https://github.com/oslabs-beta/danger-noodle/blob/wiki/copysyntax.png)
 _**First ./ is for the current directory PATH, the second ./ is the container PATH**_
 1. Express mini project created under [simpleweb](./simpleweb).  
 2. Dockerfile created.  
