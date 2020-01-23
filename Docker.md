@@ -1,9 +1,9 @@
-#Docker
+# Docker
 
-###Basics:
+### Basics:
 - Image is the file system, including the executables and execution commands.
 - Container is the environment of the image executed, partitioned on the general docker VM.
-####Basic Commands:
+#### Basic Commands:
 - Run: starts the container and if do not exists checks the Docker Hub (repo of Docker) and downloads it from there
  and starts.
 - Start: If the image is in your local, executes the container and takes a call back, if that call back execution
@@ -21,9 +21,9 @@
 - The call back of any Start or Run process can be 'sh' command that stands for **shell** that would start a shell in
  the container that you can run commands on.  
 
-###Creating A Docker File:
+### Creating A Docker File:
 ![How to Create A Docker File](./creatingADockerFile.png)
-####Creating An Image:
+#### Creating An Image:
 ![creating an image](imagecreating.png)
 #### Creating an Image Anology:
 ![dockerasOS](dockerasOS.png)
@@ -33,11 +33,11 @@
 #### Naming Convention of Builds
 ![namingconvention](namingconvention.png)
 - community images do not follow this convention.  
-#####Image Tagging
+##### Image Tagging
 ``docker build -t armangurkan/redis:latest . //-t for tag and "." for path``
 
-#####How to Create an Image Manually instead of Using A Dockerfile:
-######Example: Manually Creating the Redis Image in the terminal
+##### How to Create an Image Manually instead of Using A Dockerfile:
+###### Example: Manually Creating the Redis Image in the terminal
 1. ``docker run -it alpine sh //docker istance is ran for alpine``
 2. ``apk add --update redis //inside alpine shell command to download redis``
 3. manually exit from alpine execution.
@@ -74,23 +74,23 @@ _**First ./ is for the current directory PATH, the second ./ is the container PA
     ![routemapping](routemapping.png)
     ``docker run -p 8080:8080 armangurkan/simpleweb //two ports do not have to be identical``
 
-###Running Multiple Docker Containers  
-####Docker Compose Commands
+### Running Multiple Docker Containers  
+#### Docker Compose Commands
 - `docker-compose up -d` d flag is for detach.
 - `docker-compose down` stops all the running containers.
 - Also docker-compose.yml file should be constructed, pls [visit docker-compose.yml](visits/docker-compose.yml)
-####Docker docker-compose.yml Configuration:
+#### Docker docker-compose.yml Configuration:
 - Server names, ports, images, if no images build paths, and restart policies etc. can be defined.
-#####Restart Policies:
+##### Restart Policies:
 ![composeymlrestartoptions](composeymlrestartoptions.png)
-#####Container Status Check:
+##### Container Status Check:
 - `docker-compose ps` same thing as `docker ps`
     - major difference is `docker-compose ps` has to be ran on the same directory as the docker-compose.yml file
     , `docker ps` does not.
-###Deploying to Production
+### Deploying to Production
 It actually requires a workflow as a best practice:
 ![dockerworkflow](dockerworkflow.png)
-####Setting Up Dockerfiles:
+#### Setting Up Dockerfiles:
 - We should have two Dockerfiles, one for development and one for production.
     - Dockerfile.dev  
         ````
@@ -109,7 +109,7 @@ It actually requires a workflow as a best practice:
 
     - [Dockerfile (production Docker file)](#creating-a-production-container)
 
-####HotStartReload on Docker Containers
+#### HotStartReload on Docker Containers
 - After `Docker run` command we bind the local files to the container with `-v` flag and create references to the
  directories in the container to the directories in the local machine.  `-v` flag stands for Docker Volumes. 
   - Docker volumes are kind of file system entities that mirror local files.
@@ -117,7 +117,7 @@ It actually requires a workflow as a best practice:
   ![dockervolume](dockervolumecommand.png)
   ![dockercomposeVol](dockercompose.png)
   
-####Running Tests On Docker Container
+#### Running Tests On Docker Container
 - tests can be run via the command declared in the package.json if it is a react project for example.
     - For example
     - After running ``docker-compose up -d`` 
@@ -158,8 +158,8 @@ It actually requires a workflow as a best practice:
     - The next command to start the prod container would be `docker run -p 8080:80 <image_tag_name or image_id>` the
      reason we route it port 80 is that 80 is the default http port on the servers.    
      
-##Deployment
-###Continuous Integration with Travis
+## Deployment
+### Continuous Integration with Travis
 - Travis workflow:
     ![travisworkflow](travisworkflow.png)
     
@@ -196,7 +196,7 @@ It actually requires a workflow as a best practice:
     ```
     
       
-###Deploying to AWS
+### Deploying to AWS
 - Host as AWS
     - Has a load balancer built in.
     - If the traffic increases, the elastic beanstalk will replicate our traffic.
@@ -216,4 +216,4 @@ It actually requires a workflow as a best practice:
 access_key_id: $AWS_ACCESS_KEY  
 secret_access_key: $AWS_SECRET_KEY
 
-##Deploying Multiple Containers
+## Deploying Multiple Containers
